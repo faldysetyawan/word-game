@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordForge — forge words from molten letters</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="masthead">
+    <div class="logo" aria-hidden="true"><span class="logo-anvil">W</span></div>
+    <div class="masthead-text">
+      <h1>WordForge</h1>
+      <p class="tagline">Forge the longest words you can from seven molten letters.</p>
+    </div>
+    <div class="masthead-badge">90 seconds &middot; 3 rounds</div>
+  </header>
+
+  <!-- ============ SCREEN: HOW TO PLAY ============ -->
+  <section id="screen-howto" class="screen">
+    <div class="panel howto-panel">
+      <h2>How to play</h2>
+      <ol class="rules">
+        <li><strong>Build words</strong> from the 7 letters on your anvil. Words need at least <strong>3 letters</strong> and must be in the dictionary.</li>
+        <li><strong>Score = letter values &times; length bonus.</strong> Rare letters (J, Q, X, Z) are worth the most. Longer words multiply: 4 letters &times;1.5, 5 &times;2, 6 &times;3, a full 7-letter forge &times;5!</li>
+        <li><strong>The twist — the golden letter.</strong> One tile glows gold and is worth <strong>3&times;</strong> its value. After every word you forge, the gold <em>moves</em> to a new tile — chase it!</li>
+        <li>Used letters are replaced with fresh ones, so keep forging until the <strong>90-second</strong> timer runs out.</li>
+        <li>Beat the <strong>target score</strong> to advance: Round 1 &rarr; 60, Round 2 &rarr; 100, Round 3 &rarr; 150. Miss it and the forge goes cold.</li>
+      </ol>
+      <div class="controls-box">
+        <h3>Controls</h3>
+        <p><span class="key">Click</span> a tile or <span class="key">type</span> letters to build a word &middot;
+           <span class="key">Enter</span> forge it &middot; <span class="key">&#9003;</span> backspace &middot;
+           <span class="key">Esc</span> clear &middot; <span class="key">Space</span> shuffle the anvil</p>
+      </div>
+      <div class="demo-rack" aria-hidden="true">
+        <span class="tile demo">F<sub>4</sub></span><span class="tile demo">O<sub>1</sub></span><span class="tile demo gold">R<sub>1</sub></span><span class="tile demo">G<sub>2</sub></span><span class="tile demo">E<sub>1</sub></span>
+        <span class="demo-arrow">&rarr; FORGE = 27 pts</span>
+      </div>
+      <button id="btn-start" class="btn btn-primary btn-big">Light the forge</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div class="hud">
+      <div class="hud-cell"><span class="hud-label">Round</span><span id="hud-round" class="hud-value">1 / 3</span></div>
+      <div class="hud-cell hud-timer-cell">
+        <span class="hud-label">Time</span>
+        <div class="timer-track"><div id="timer-bar"></div></div>
+        <span id="hud-time" class="hud-value">90</span>
+      </div>
+      <div class="hud-cell"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-cell hud-target-cell">
+        <span class="hud-label">Target <span id="hud-target">60</span></span>
+        <div class="target-track"><div id="target-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="forge-slot-wrap">
+      <div id="forge-slot" class="forge-slot" aria-live="polite">
+        <span class="slot-placeholder">Click tiles or type to build a word&hellip;</span>
+      </div>
+      <div id="slot-score" class="slot-score"></div>
+    </div>
+
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+
+    <div id="rack" class="rack"></div>
+
+    <div class="actions">
+      <button id="btn-forge" class="btn btn-primary">Forge word</button>
+      <button id="btn-clear" class="btn">Clear</button>
+      <button id="btn-shuffle" class="btn">Shuffle</button>
+    </div>
+
+    <div class="forged-wrap">
+      <h3>Forged words</h3>
+      <div id="forged-list" class="forged-list"><span class="forged-empty">Nothing forged yet — the anvil is hot!</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: ROUND RESULT / END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div class="panel end-panel">
+      <h2 id="end-title">The forge cools&hellip;</h2>
+      <p id="end-subtitle" class="end-subtitle"></p>
+      <div class="end-stats">
+        <div class="stat"><span class="stat-label">Total score</span><span id="end-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Best word</span><span id="end-best" class="stat-value stat-word">&mdash;</span></div>
+        <div class="stat"><span class="stat-label">Words forged</span><span id="end-count" class="stat-value">0</span></div>
+      </div>
+      <div id="end-rounds" class="end-rounds"></div>
+      <div id="end-words" class="forged-list end-words"></div>
+      <button id="btn-again" class="btn btn-primary btn-big">Forge again</button>
+    </div>
+  </section>
+
+  <footer id="colophon">WordForge &middot; a 90-second word-forging game &middot; keyboard + mouse, works offline</footer>
+</div>
+
+<script src="words.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
